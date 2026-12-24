@@ -17,19 +17,7 @@ module.exports = {
           MiniCssExtractPlugin.loader,
           'css-loader',
           'postcss-loader',
-          {
-            loader: 'sass-loader',
-            options: {
-              sassOptions: {
-                silenceDeprecations: [
-                  'import',
-                  'global-builtin',
-                  'color-functions',
-                  'if-function'
-                ]
-              }
-            }
-          }
+          'sass-loader'
         ]
       }
     ]
@@ -43,10 +31,6 @@ module.exports = {
     static: {
       directory: path.resolve(__dirname, 'app')
     },
-    devMiddleware: {
-      publicPath: '/dist/'
-    },
-    watchFiles: ['app/**/*.html'],
     port: 8080,
     open: true
   }
